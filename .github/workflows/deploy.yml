@@ -1,0 +1,17 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: deploy
+jobs:
+  test:
+    uses: ./.github/workflows/test.yml
+  ship:
+    needs: test
+    uses: rainpends-dev/.github/.github/workflows/deploy.yml@main
+    with:
+      # Day 13: replace with the Azure Container Apps deploy commands.
+      staging-command: echo "Deploying ${{ github.sha }} to staging"
+      production-command: echo "Deploying ${{ github.sha }} to production"
+    secrets: inherit

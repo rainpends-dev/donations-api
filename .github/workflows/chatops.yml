@@ -1,0 +1,8 @@
+name: chatops
+on:
+  issue_comment:
+    types: [created]
+jobs:
+  chatops:
+    uses: rainpends-dev/.github/.github/workflows/chatops.yml@main
+    secrets: inherit
