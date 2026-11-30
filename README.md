@@ -23,3 +23,5 @@ clojure -X:test
 - [ ] PostgreSQL with next.jdbc
 - [ ] `GET /summary` with totals by status
 - [ ] Deploy to Azure
+
+Shipped through the pipeline.
